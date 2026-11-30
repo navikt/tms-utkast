@@ -1,5 +1,5 @@
 plugins {
-    alias(defaults.plugins.kotlin)
+    alias(managed.plugins.kotlin)
 }
 
 kotlin {

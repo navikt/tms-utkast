@@ -1,8 +1,8 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
-    alias(defaults.plugins.kotlin)
-    alias(defaults.plugins.kotlin.serialization)
+    alias(managed.plugins.kotlin)
+    alias(managed.plugins.kotlin.serialization)
     `java-library`
     `maven-publish`
 }
@@ -22,13 +22,13 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.kotlixJson)
-    testImplementation(defaults.junit.launcher)
-    testImplementation(defaults.junit.api)
-    testImplementation(defaults.junit.engine)
-    testImplementation(defaults.kotest.runner)
-    testImplementation(defaults.kotest.assertion)
-    testImplementation(libs.sulkId)
+    implementation(libs.kotlinx.json)
+    testImplementation(managed.junit.launcher)
+    testImplementation(managed.junit.api)
+    testImplementation(managed.junit.engine)
+    testImplementation(managed.kotest.runner)
+    testImplementation(managed.kotest.assertion)
+    testImplementation(libs.sulky.ulid)
 }
 
 tasks {

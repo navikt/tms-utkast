@@ -15,7 +15,7 @@ dependencyResolutionManagement {
         mavenCentral()
         maven(url = uri("https://github-package-registry-mirror.gc.nav.no/cached/maven-release"))
         versionCatalogs {
-            create("defaults") {
+            create("managed") {
                 from("no.nav.tms:tms-dependency-admin:20261029.13.1")
             }
         }
