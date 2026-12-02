@@ -2,7 +2,6 @@ import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
     alias(managed.plugins.kotlin)
-    alias(managed.plugins.kotlin.serialization)
     `java-library`
     `maven-publish`
 }
@@ -23,12 +22,13 @@ repositories {
 
 dependencies {
     implementation(libs.kotlinx.json)
-    testImplementation(managed.junit.launcher)
+
+    testImplementation(libs.sulky.ulid)
     testImplementation(managed.junit.api)
     testImplementation(managed.junit.engine)
-    testImplementation(managed.kotest.runner)
+    testImplementation(managed.junit.launcher)
     testImplementation(managed.kotest.assertion)
-    testImplementation(libs.sulky.ulid)
+    testImplementation(managed.kotest.runner)
 }
 
 tasks {
@@ -41,7 +41,9 @@ tasks {
     }
 }
 
-val libraryVersion: String = properties["lib_version"]?.toString() ?: "latest-local"
+val libraryVersion: String = providers.gradleProperty("lib_version")
+    .orElse("latest-local")
+    .get()
 
 publishing {
     repositories{
@@ -62,7 +64,7 @@ publishing {
             version = libraryVersion
             from(components["java"])
 
-            val sourcesJar by tasks.registering(Jar::class) {
+            val sourcesJar = tasks.register<Jar>("sources") {
                 archiveClassifier.set("sources")
                 from(sourceSets.main.get().allSource)
             }
